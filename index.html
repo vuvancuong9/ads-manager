@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Quản Lý Quảng Cáo - Ads Manager</title>
+      <style>
+                * {
+                              margin: 0;
+                              padding: 0;
+                              box-sizing: border-box;
+                }
+
+                body {
+                              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                              min-height: 100vh;
+                              padding: 20px;
+                }
+
+                .container {
+                              max-width: 1200px;
+                              margin: 0 auto;
+                }
+
+                header {
+                              text-align: center;
+                              color: white;
+                              margin-bottom: 30px;
+                }
+
+                header h1 {
+                              font-size: 2.5em;
+                              margin-bottom: 10px;
+                              text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+                }
+
+                header p {
+                              font-size: 1.1em;
+                              opacity: 0.9;
+                }
+
+                .stats {
+                              display: grid;
+                              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                              gap: 15px;
+                              margin-bottom: 30px;
+                }
+
+                .stat-card {
+                              background: white;
+                              padding: 20px;
+                              border-radius: 10px;
+                              box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                              text-align: center;
+                }
+
+                .stat-card h3 {
+                              color: #667eea;
+                              font-size: 2em;
+                              margin-bottom: 5px;
+                }
+
+                .stat-card p {
+                              color: #666;
+                              font-size: 0.9em;
+                }
+
+                .main-content {
+                              display: grid;
+                              grid-template-columns: 1fr 2fr;
+                              gap: 20px;
+                }
+
+                .form-section {
+                              background: white;
+                              padding: 25px;
+                              border-radius: 10px;
+                              box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                              height: fit-content;
+                }
+
+                .form-section h2 {
+                              color: #667eea;
+                              margin-bottom: 20px;
+                              font-size: 1.5em;
+                }
+
+                .form-group {
+                              margin-bottom: 15px;
+                }
+
+                .form-group label {
+                              display: block;
+                              margin-bottom: 5px;
+                              color: #333;
+                              font-weight: 500;
+                }
+
+                .form-group input,
+                .form-group textarea,
+                .form-group select {
+                              width: 100%;
+                              padding: 10px;
+                              border: 1px solid #ddd;
+                              border-radius: 5px;
+                              font-family: inherit;
+                              font-size: 0.95em;
+                }
+
+                .form-group textarea {
+                              resize: vertical;
+                              min-height: 80px;
+                }
+
+                .form-group input:focus,
+                .form-group textarea:focus,
+                .form-group select:focus {
+                              outline: none;
+                              border-color: #667eea;
+                              box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+                }
+
+                button {
+                              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                              color: white;
+                              padding: 12px 20px;
+                              border: none;
+                              border-radius: 5px;
+                              cursor: pointer;
+                              font-size: 1em;
+                              font-weight: 600;
+                              transition: transform 0.2s, box-shadow 0.2s;
+                              width: 100%;
+                }
+
+                button:hover {
+                              transform: translateY(-2px);
+                              box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+                }
+
+                button:active {
+                              transform: translateY(0);
+                }
+
+                .btn-secondary {
+                              background: #6c757d;
+                }
+
+                .btn-secondary:hover {
+                              box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+                }
+
+                .btn-danger {
+                              background: #dc3545;
+                              padding: 6px 12px;
+                              width: auto;
+                }
+
+                .btn-danger:hover {
+                              box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+                }
+
+                .btn-edit {
+                              background: #28a745;
+                              padding: 6px 12px;
+                              width: auto;
+                              margin-right: 5px;
+                }
+
+                .btn-edit:hover {
+                              box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+                }
+
+                .list-section {
+                              background: white;
+                              padding: 25px;
+                              border-radius: 10px;
+                              box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                }
+
+                .list-section h2 {
+                              color: #667eea;
+                              margin-bottom: 20px;
+                              font-size: 1.5em;
+                }
+
+                .search-box {
+                              margin-bottom: 20px;
+                }
+
+                .search-box input {
+                              padding: 10px;
+                              border: 1px solid #ddd;
+                              border-radius: 5px;
+                              width: 100%;
+                }
+
+                .ads-list {
+                              display: grid;
+                              gap: 15px;
+                }
+
+                .ad-card {
+                              border: 1px solid #ddd;
+                              border-radius: 8px;
+                              padding: 15px;
+                              background: #f8f9fa;
+                              transition: all 0.3s;
+                }
+
+                .ad-card:hover {
+                              box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                              transform: translateY(-2px);
+                }
+
+                .ad-card.inactive {
+                              opacity: 0.7;
+                              background: #f5f5f5;
+                }
+
+                .ad-header {
+                              display: flex;
+                              justify-content: space-between;
+                              align-items: start;
+                              margin-bottom: 10px;
+                }
+
+                .ad-title {
+                              font-size: 1.2em;
+                              font-weight: 600;
+                              color: #333;
+                              word-break: break-word;
+                              flex: 1;
+                }
+
+                .ad-status {
+                              display: inline-block;
+                              padding: 4px 12px;
+                              border-radius: 20px;
+                              font-size: 0.85em;
+                              font-weight: 600;
+                }
+
+                .status-active {
+                              background: #d4edda;
+                              color: #155724;
+                }
+
+                .status-inactive {
+                              background: #f8d7da;
+                              color: #721c24;
+                }
+
+                .ad-description {
+                              color: #666;
+                              margin-bottom: 10px;
+                              line-height: 1.4;
+                }
+
+                .ad-meta {
+                              display: flex;
+                              gap: 20px;
+                              font-size: 0.9em;
+                              color: #999;
+                              margin-bottom: 10px;
+                              flex-wrap: wrap;
+                }
+
+                .ad-actions {
+                              display: flex;
+                              gap: 5px;
+                }
+
+                .empty-state {
+                              text-align: center;
+                              padding: 40px 20px;
+                              color: #999;
+                }
+
+                .empty-state p {
+                              font-size: 1.1em;
+                }
+
+                @media (max-width: 768px) {
+                              .main-content {
+                                                grid-template-columns: 1fr;
+                              }
+
+                              header h1 {
+                                                font-size: 1.8em;
+                              }
+
+                              .stats {
+                                                grid-template-columns: repeat(2, 1fr);
+                              }
+                }
+
+                .alert {
+                              padding: 12px 15px;
+                              border-radius: 5px;
+                              margin-bottom: 15px;
+                              display: none;
+                }
+
+                .alert.show {
+                              display: block;
+                }
+
+                .alert-success {
+                              background: #d4edda;
+                              color: #155724;
+                              border: 1px solid #c3e6cb;
+                }
+
+                .alert-danger {
+                              background: #f8d7da;
+                              color: #721c24;
+                              border: 1px solid #f5c6cb;
+                }
+            </style>
+  </head>
+  <body>
+        <div class="container">
+                  <header>
+                                <h1>📢 Quản Lý Quảng Cáo</h1>
+                              <p>Nền tảng quản lý quảng cáo hiệu quả và dễ sử dụng</p>
+                  </header>
+        
+                <div class="stats">
+                            <div class="stat-card">
+                                            <h3 id="totalAds">0</h3>
+                                            <p>Tổng Quảng Cáo</p>
+                            </div>div>
+                            <div class="stat-card">
+                                            <h3 id="activeAds">0</h3>
+                                            <p>Quảng Cáo Hoạt Động</p>
+                            </div>div>
+                            <div class="stat-card">
+                                            <h3 id="inactiveAds">0</h3>
+                                            <p>Quảng Cáo Không Hoạt Động</p>
+                            </div>div>
+                            <div class="stat-card">
+                                            <h3 id="totalBudget">₫0</h3>
+                                            <p>Tổng Ngân Sách</p>
+                            </div>div>
+                </div>div>
+        
+                <div class="main-content">
+                            <div class="form-section">
+                                            <h2>Tạo Quảng Cáo Mới</h2>
+                                            <div id="alert" class="alert"></div>div>
+                                            
+                                            <form id="adForm">
+                                                                <div class="form-group">
+                                                                                        <label for="adTitle">Tên Quảng Cáo *</label>label>
+                                                                                        <input type="text" id="adTitle" placeholder="VD: Quảng cáo sản phẩm A" required>
+                                                                </div>div>
+                                            
+                                                                <div class="form-group">
+                                                                                        <label for="adDescription">Mô Tả</label>label>
+                                                                                        <textarea id="adDescription" placeholder="Nhập mô tả chi tiết cho quảng cáo..."></textarea>
+                                                                </div>div>
+                                            
+                                                                <div class="form-group">
+                                                                                        <label for="adPlatform">Nền Tảng *</label>label>
+                                                                                        <select id="adPlatform" required>
+                                                                                                                    <option value="">-- Chọn nền tảng --</option>option>
+                                                                                                                    <option value="facebook">Facebook</option>option>
+                                                                                                                    <option value="google">Google Ads</option>option>
+                                                                                                                    <option value="instagram">Instagram</option>option>
+                                                                                                                    <option value="tiktok">TikTok</option>option>
+                                                                                                                    <option value="linkedin">LinkedIn</option>option>
+                                                                                                                    <option value="other">Khác</option>option>
+                                                                                          </select>select>
+                                                                </div>div>
+                                            
+                                                                <div class="form-group">
+                                                                                        <label for="adBudget">Ngân Sách (VNĐ) *</label>label>
+                                                                                        <input type="number" id="adBudget" placeholder="1000000" min="0" required>
+                                                                </div>div>
+                                            
+                                                                <div class="form-group">
+                                                                                        <label for="adStatus">Trạng Thái</label>label>
+                                                                                        <select id="adStatus">
+                                                                                                                    <option value="active">Hoạt Động</option>option>
+                                                                                                                    <option value="inactive">Không Hoạt Động</option>option>
+                                                                                          </select>select>
+                                                                </div>div>
+                                            
+                                                                <button type="submit">➕ Tạo Quảng Cáo</button>button>
+                                            </form>form>
+                            </div>div>
+                
+                            <div class="list-section">
+                                            <h2>Danh Sách Quảng Cáo</h2>
+                                            
+                                            <div class="search-box">
+                                                                <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm quảng cáo...">
+                                            </div>div>
+                            
+                                            <div class="ads-list" id="adsList">
+                                                                <div class="empty-state">
+                                                                                        <p>Chưa có quảng cáo nào. Hãy tạo quảng cáo đầu tiên!</p>
+                                                                </div>div>
+                                            </div>div>
+                            </div>div>
+                </div>div>
+        </div>div>
+  
+      <script>
+                // Khởi tạo
+                const AdsManager = {
+                              ads: [],
+
+                              // Load dữ liệu từ localStorage
+                              loadAds() {
+                                                const saved = localStorage.getItem('ads');
+                                                this.ads = saved ? JSON.parse(saved) : [];
+                              },
+
+                              // Lưu dữ liệu vào localStorage
+                              saveAds() {
+                                                localStorage.setItem('ads', JSON.stringify(this.ads));
+                                                this.updateStats();
+                              },
+
+                              // Thêm quảng cáo mới
+                              addAd(ad) {
+                                                const newAd = {
+                                                                      id: Date.now(),
+                                                                      ...ad,
+                                                                      createdAt: new Date().toLocaleDateString('vi-VN')
+                                                };
+                                                this.ads.unshift(newAd);
+                                                this.saveAds();
+                                                return newAd;
+                              },
+
+                              // Cập nhật quảng cáo
+                              updateAd(id, updatedAd) {
+                                                const index = this.ads.findIndex(ad => ad.id === id);
+                                                if (index !== -1) {
+                                                                      this.ads[index] = { ...this.ads[index], ...updatedAd };
+                                                                      this.saveAds();
+                                                                      return true;
+                                                }
+                                                return false;
+                              },
+
+                              // Xóa quảng cáo
+                              deleteAd(id) {
+                                                this.ads = this.ads.filter(ad => ad.id !== id);
+                                                this.saveAds();
+                              },
+
+                              // Cập nhật thống kê
+                              updateStats() {
+                                                const totalAds = this.ads.length;
+                                                const activeAds = this.ads.filter(ad => ad.status === 'active').length;
+                                                const inactiveAds = totalAds - activeAds;
+                                                const totalBudget = this.ads.reduce((sum, ad) => sum + (parseInt(ad.budget) || 0), 0);
+
+                                                document.getElementById('totalAds').textContent = totalAds;
+                                                document.getElementById('activeAds').textContent = activeAds;
+                                                document.getElementById('inactiveAds').textContent = inactiveAds;
+                                                document.getElementById('totalBudget').textContent = 
+                                                                      '₫' + totalBudget.toLocaleString('vi-VN');
+                              },
+
+                              // Render danh sách quảng cáo
+                              renderAds(adsToRender = this.ads) {
+                                                const adsList = document.getElementById('adsList');
+
+                                                if (adsToRender.length === 0) {
+                                                                      adsList.innerHTML = '<div class="empty-state"><p>Không tìm thấy quảng cáo nào.</p></div>';
+                                                                      return;
+                                                }
+
+                                                adsList.innerHTML = adsToRender.map(ad => `
+                                                                    <div class="ad-card ${ad.status === 'inactive' ? 'inactive' : ''}">
+                                                                                            <div class="ad-header">
+                                                                                                                        <div class="ad-title">${this.escapeHtml(ad.title)}</div>
+                                                                                                                                                    <span class="ad-status status-${ad.status}">
+                                                                                                                                                                                    ${ad.status === 'active' ? '✓ Hoạt động' : '✕ Tạm dừng'}
+                                                                                                                                                                                                                </span>
+                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                ${ad.description ? `<div class="ad-description">${this.escapeHtml(ad.description)}</div>` : ''}
+                                                                                                                                                                                                                                                                                        <div class="ad-meta">
+                                                                                                                                                                                                                                                                                                                    <span>📱 ${this.getPlatformLabel(ad.platform)}</span>
+                                                                                                                                                                                                                                                                                                                                                <span>💰 ₫${parseInt(ad.budget).toLocaleString('vi-VN')}</span>
+                                                                                                                                                                                                                                                                                                                                                                            <span>📅 ${ad.createdAt}</span>
+                                                                                                                                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                            <div class="ad-actions">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                        <button class="btn-edit" onclick="editAd(${ad.id})">Sửa</button>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <button class="btn-danger" onclick="deleteAd(${ad.id})">Xóa</button>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                `).join('');
+                              },
+
+                              // Lấy tên nền tảng
+                              getPlatformLabel(platform) {
+                                                const platforms = {
+                                                                      'facebook': 'Facebook',
+                                                                      'google': 'Google Ads',
+                                                                      'instagram': 'Instagram',
+                                                                      'tiktok': 'TikTok',
+                                                                      'linkedin': 'LinkedIn',
+                                                                      'other': 'Khác'
+                                                };
+                                                return platforms[platform] || platform;
+                              },
+
+                              // Escape HTML
+                              escapeHtml(text) {
+                                                const div = document.createElement('div');
+                                                div.textContent = text;
+                                                return div.innerHTML;
+                              }
+                };
+
+                // Hàm hiển thị thông báo
+                function showAlert(message, type = 'success') {
+                              const alert = document.getElementById('alert');
+                              alert.textContent = message;
+                              alert.className = `alert show alert-${type}`;
+                              setTimeout(() => alert.classList.remove('show'), 3000);
+                }
+
+                // Xử lý form submit
+                document.getElementById('adForm').addEventListener('submit', function(e) {
+                              e.preventDefault();
+
+                              const ad = {
+                                                title: document.getElementById('adTitle').value,
+                                                description: document.getElementById('adDescription').value,
+                                                platform: document.getElementById('adPlatform').value,
+                                                budget: document.getElementById('adBudget').value,
+                                                status: document.getElementById('adStatus').value
+                              };
+
+                              AdsManager.addAd(ad);
+                              AdsManager.renderAds();
+
+                              this.reset();
+                              showAlert('✓ Quảng cáo được tạo thành công!', 'success');
+                });
+
+                // Tìm kiếm quảng cáo
+                document.getElementById('searchInput').addEventListener('input', function(e) {
+                              const searchTerm = e.target.value.toLowerCase();
+                              const filtered = AdsManager.ads.filter(ad => 
+                                                ad.title.toLowerCase().includes(searchTerm) ||
+                                                ad.description.toLowerCase().includes(searchTerm) ||
+                                                ad.platform.toLowerCase().includes(searchTerm)
+                                                                                 );
+                              AdsManager.renderAds(filtered);
+                });
+
+                // Sửa quảng cáo
+                window.editAd = function(id) {
+                              const ad = AdsManager.ads.find(a => a.id === id);
+                              if (ad) {
+                                                document.getElementById('adTitle').value = ad.title;
+                                                document.getElementById('adDescription').value = ad.description;
+                                                document.getElementById('adPlatform').value = ad.platform;
+                                                document.getElementById('adBudget').value = ad.budget;
+                                                document.getElementById('adStatus').value = ad.status;
+
+                                                // Xóa quảng cáo cũ
+                                                AdsManager.deleteAd(id);
+                                                AdsManager.renderAds();
+
+                                                // Scroll tới form
+                                                document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+                                                showAlert('Sửa quảng cáo - Cập nhật thông tin và nhấn "Tạo Quảng Cáo"', 'success');
+                              }
+                };
+
+                // Xóa quảng cáo
+                window.deleteAd = function(id) {
+                              if (confirm('Bạn có chắc chắn muốn xóa quảng cáo này?')) {
+                                                AdsManager.deleteAd(id);
+                                                AdsManager.renderAds();
+                                                showAlert('✓ Quảng cáo đã được xóa!', 'success');
+                              }
+                };
+
+                // Khởi tạo ứng dụng
+                document.addEventListener('DOMContentLoaded', function() {
+                              AdsManager.loadAds();
+                              AdsManager.renderAds();
+                              AdsManager.updateStats();
+                });
+      </script>
+  </body>
+</html>html>
+      </script></p></p></h1>
+                  </header>
+  </body>
+      </style></title>
+  </head>
